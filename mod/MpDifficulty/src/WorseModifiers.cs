@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Modifiers;
@@ -14,6 +15,8 @@ namespace MpDifficulty;
 /// <summary>Midas without the doubled gold.</summary>
 public class MidasPlus : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("packed/modifiers/midas.png");
+
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
         foreach (SmithRestSiteOption smith in options.OfType<SmithRestSiteOption>().ToList())
@@ -31,6 +34,8 @@ public class MidasPlus : ModifierModel, IModifierText
 /// <summary>Night Terrors without the full heal: resting heals normally and still costs Max HP.</summary>
 public class NightTerrorsPlus : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("packed/modifiers/night_terrors.png");
+
     private const int MaxHpLoss = 5;
 
     public override async Task AfterRestSiteHeal(Player player, bool isMimicked)
@@ -64,6 +69,8 @@ public class NightTerrorsPlus : ModifierModel, IModifierText
 /// <summary>Terminal without the Plating.</summary>
 public class TerminalPlus : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("packed/modifiers/terminal.png");
+
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
         if (RunState.BaseRoom != room) return;

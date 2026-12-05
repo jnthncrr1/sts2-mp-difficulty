@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -18,6 +19,8 @@ namespace MpDifficulty;
 
 public abstract class HardLabor : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("powers/double_damage_power.png");
+
     protected abstract int Rank { get; }
 
     private decimal DamageMultiplier => 1m + 0.2m * Rank;
@@ -39,6 +42,8 @@ public sealed class HardLabor5 : HardLabor { protected override int Rank => 5; }
 /// <summary>Applied by HealPatch, since the game has no hook for healing outside Rest Sites.</summary>
 public abstract class LastingConsequences : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("powers/waste_away_power.png");
+
     protected abstract int Rank { get; }
 
     public decimal HealingKept => 1m - 0.25m * Rank;
@@ -55,6 +60,8 @@ public sealed class LastingConsequences4 : LastingConsequences { protected overr
 
 public abstract class ConvenienceFee : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("powers/royalties_power.png");
+
     protected abstract int Rank { get; }
 
     public override decimal ModifyMerchantPrice(Player player, MerchantEntry entry, decimal cost) => cost * (1m + 0.4m * Rank);
@@ -70,6 +77,8 @@ public sealed class ConvenienceFee2 : ConvenienceFee { protected override int Ra
 /// <summary>Applied by EnemyHpPatch.</summary>
 public abstract class CalisthenicsProgram : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("powers/colossus_power.png");
+
     protected abstract int Rank { get; }
 
     public decimal HpMultiplier => 1m + 0.15m * Rank;
@@ -88,6 +97,8 @@ public sealed class CalisthenicsProgram2 : CalisthenicsProgram { protected overr
 /// </summary>
 public abstract class DamageControl : ModifierModel, IModifierText
 {
+    protected override string IconPath => ImageHelper.GetImagePath("powers/artifact_power.png");
+
     public static readonly HashSet<Creature> Unscaled = new();
 
     protected abstract int Rank { get; }
